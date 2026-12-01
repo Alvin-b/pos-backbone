@@ -21,14 +21,19 @@ export type Database = {
           consumed_at: string | null
           consumed_by: string | null
           created_at: string
+          device_id: string | null
+          device_key_hash: string | null
           expires_at: string
           id: string
           processing_at: string | null
           role: Database["public"]["Enums"]["shop_role"] | null
           shop_id: string | null
-          station: string | null
+          station: string
+          station_name: string | null
           status: string
           token_hash: string
+          updated_at: string
+          user_id: string | null
         }
         Insert: {
           approved_at?: string | null
@@ -36,14 +41,19 @@ export type Database = {
           consumed_at?: string | null
           consumed_by?: string | null
           created_at?: string
+          device_id?: string | null
+          device_key_hash?: string | null
           expires_at?: string
           id?: string
           processing_at?: string | null
           role?: Database["public"]["Enums"]["shop_role"] | null
           shop_id?: string | null
-          station?: string | null
+          station?: string
+          station_name?: string | null
           status?: string
           token_hash: string
+          updated_at?: string
+          user_id?: string | null
         }
         Update: {
           approved_at?: string | null
@@ -51,18 +61,64 @@ export type Database = {
           consumed_at?: string | null
           consumed_by?: string | null
           created_at?: string
+          device_id?: string | null
+          device_key_hash?: string | null
           expires_at?: string
           id?: string
           processing_at?: string | null
           role?: Database["public"]["Enums"]["shop_role"] | null
           shop_id?: string | null
-          station?: string | null
+          station?: string
+          station_name?: string | null
           status?: string
           token_hash?: string
+          updated_at?: string
+          user_id?: string | null
         }
         Relationships: [
           {
             foreignKeyName: "access_challenges_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      access_device_identities: {
+        Row: {
+          created_at: string
+          device_key_hash: string
+          role: Database["public"]["Enums"]["shop_role"]
+          shop_id: string
+          station: string
+          station_name: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          device_key_hash: string
+          role: Database["public"]["Enums"]["shop_role"]
+          shop_id: string
+          station?: string
+          station_name?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          device_key_hash?: string
+          role?: Database["public"]["Enums"]["shop_role"]
+          shop_id?: string
+          station?: string
+          station_name?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "access_device_identities_shop_id_fkey"
             columns: ["shop_id"]
             isOneToOne: false
             referencedRelation: "shops"
@@ -753,6 +809,30 @@ export type Database = {
         }
         Relationships: []
       }
+      platform_billing_settings: {
+        Row: {
+          id: boolean
+          subscription_price_ksh: number
+          trial_duration_days: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          id?: boolean
+          subscription_price_ksh?: number
+          trial_duration_days?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          id?: boolean
+          subscription_price_ksh?: number
+          trial_duration_days?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           archived: boolean
@@ -1101,6 +1181,7 @@ export type Database = {
           created_at: string
           created_by: string
           currency: string
+          custom_billing_note: string | null
           feature_flags: Json
           id: string
           last_payment_at: string | null
@@ -1138,6 +1219,7 @@ export type Database = {
           created_at?: string
           created_by: string
           currency?: string
+          custom_billing_note?: string | null
           feature_flags?: Json
           id?: string
           last_payment_at?: string | null
@@ -1175,6 +1257,7 @@ export type Database = {
           created_at?: string
           created_by?: string
           currency?: string
+          custom_billing_note?: string | null
           feature_flags?: Json
           id?: string
           last_payment_at?: string | null
@@ -1719,6 +1802,7 @@ export type Database = {
           created_at: string
           created_by: string
           currency: string
+          custom_billing_note: string | null
           feature_flags: Json
           id: string
           last_payment_at: string | null
@@ -1772,6 +1856,7 @@ export type Database = {
           created_at: string
           created_by: string
           currency: string
+          custom_billing_note: string | null
           feature_flags: Json
           id: string
           last_payment_at: string | null
@@ -1823,6 +1908,7 @@ export type Database = {
           created_at: string
           created_by: string
           currency: string
+          custom_billing_note: string | null
           feature_flags: Json
           id: string
           last_payment_at: string | null
@@ -1855,6 +1941,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      admin_get_platform_billing_settings: { Args: never; Returns: Json }
       admin_list_businesses: {
         Args: never
         Returns: {
@@ -1903,49 +1990,7 @@ export type Database = {
       }
       admin_set_business_status: {
         Args: { _reason?: string; _shop: string; _status: string }
-        Returns: {
-          business_hours_enabled: boolean
-          business_size: string
-          business_type: string
-          closed_at: string | null
-          closed_by: string | null
-          closure_reason: string | null
-          counter_count: number
-          counter_inventory_mode: string
-          created_at: string
-          created_by: string
-          currency: string
-          feature_flags: Json
-          id: string
-          last_payment_at: string | null
-          last_payment_phone: string | null
-          last_payment_receipt: string | null
-          low_stock_threshold: number
-          name: string
-          owner_email: string | null
-          owner_phone: string | null
-          payment_lock_active: boolean
-          payment_lock_amount_ksh: number
-          payment_lock_reason: string | null
-          payment_lock_started_at: string | null
-          payment_lock_started_by: string | null
-          status: string
-          subscription_ends_at: string | null
-          subscription_plan_days: number
-          subscription_price_ksh: number
-          subscription_status: string
-          suspended_at: string | null
-          suspended_by: string | null
-          suspension_reason: string | null
-          timezone: string
-          trial_ends_at: string | null
-        }
-        SetofOptions: {
-          from: "*"
-          to: "shops"
-          isOneToOne: true
-          isSetofReturn: false
-        }
+        Returns: Json
       }
       admin_set_shop_payment_lock: {
         Args: {
@@ -1956,6 +2001,36 @@ export type Database = {
         }
         Returns: Json
       }
+      admin_update_platform_billing_settings: {
+        Args: {
+          p_subscription_price_ksh: number
+          p_trial_duration_days: number
+        }
+        Returns: Json
+      }
+      admin_update_shop_subscription:
+        | {
+            Args: {
+              p_ends_at?: string
+              p_note?: string
+              p_plan_days?: number
+              p_price_ksh?: number
+              p_shop_id: string
+              p_status?: string
+              p_trial_ends_at?: string
+            }
+            Returns: Json
+          }
+        | {
+            Args: {
+              p_plan_days: number
+              p_price_ksh: number
+              p_shop_id: string
+              p_status: string
+              p_trial_ends_at: string
+            }
+            Returns: Json
+          }
       apply_pos_operation: {
         Args: {
           _kind: string
@@ -2040,6 +2115,7 @@ export type Database = {
           created_at: string
           created_by: string
           currency: string
+          custom_billing_note: string | null
           feature_flags: Json
           id: string
           last_payment_at: string | null
@@ -2103,6 +2179,7 @@ export type Database = {
           created_at: string
           created_by: string
           currency: string
+          custom_billing_note: string | null
           feature_flags: Json
           id: string
           last_payment_at: string | null
@@ -2225,6 +2302,10 @@ export type Database = {
         Returns: string
       }
       my_account: { Args: never; Returns: Json }
+      normalize_access_challenge_token: {
+        Args: { _payload: string }
+        Returns: string
+      }
       receive_stock: {
         Args: { _product: string; _qty: number }
         Returns: {
